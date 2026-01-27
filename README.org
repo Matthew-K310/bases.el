@@ -3,7 +3,9 @@
 * bases.el
 
 bases.el (which I keep mistyping as baes.el) is an implementation of the [[https:help.obsidian.md/bases][Obsidian Bases core plugin]] in Emacs org-mode.
+
 From Bases own help page:
+
 #+begin_quote
 Bases is a core plugin that lets you create database-like views of your notes. Using a base you can view, edit, sort, and filter files and their properties. Bases can help you organize everything from projects to travel plans, reading lists, and more.
 #+end_quote

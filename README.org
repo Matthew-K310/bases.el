@@ -12,7 +12,9 @@ What this package seeks to do is implement the core idea that Obsidian created, 
 
 ** Functionality
 The properties that are added to the database are fully customizable via Elisp.
+
 This project makes use of the built in `file-attributes` function within Emacs (see [[http://xahlee.info/emacs/emacs/elisp_file_info.html][this page]] for a list of available attributes.)
+
 
 The attributes currently in use are:
 - Extension
@@ -20,26 +22,33 @@ The attributes currently in use are:
 - Modification time (YYYY-mm-dd H:M:S)
 - Filetags (regex search for [[https://protesilaos.com/emacs/denote][Denote]] tags)
 
+  
   When a file is added to the database, the filename is added in org-mode link format for quick navigation through files in the database.
+  
 
  [[file:example-database.png]] 
 
 ** Usage
 To define a default output file, set
+
 #+begin_src emacs-lisp
 (defvar bases/output-file "/path/to/your/database/file")
 #+end_src
+
 within the `bases.el` file, or eval with
+
 #+begin_example
 M-: (defvar bases/output-file "/path/to/your/database/file")
 #+end_example
 
 To append a single file to the database, run
+
 #+begin_example
 M-x bases/append-file-to-table
 #+end_example
 
 To add all files recursively within a directory, run
+
 #+begin_example
 M-x bases/process-directory
 #+end_example

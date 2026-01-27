@@ -1,4 +1,9 @@
-;;; ../../.dotfiles/.config/doom/lisp/bases.el -*- lexical-binding: t; -*-
+;;; bases.el --- Add FILENAME to the database in OUTPUT-FILE -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;;; An implementation of https://help.obsidian.md/bases in org-mode
+
+;;; Code:
 
 (defvar bases/output-file "~/org/bases.org")
 
@@ -15,6 +20,7 @@
       "none")))
 
 (defun bases/append-file-info-to-table (filename &optional output-file)
+  "Add the FILENAME to the database OUTPUT-FILE."
   (interactive "fFile to analyze: ")
   (setq output-file (or output-file bases/output-file))
   (let* ((attrs (file-attributes filename))
@@ -27,11 +33,11 @@
          ;; filetags
          (filetags (bases/get-filetags filename))
          ;; add link to the file for quick navigation
-         (file-link (format "[[file:%s][%s]]" 
-                            filename 
+         (file-link (format "[[file:%s][%s]]"
+                            filename
                             (file-name-nondirectory filename)))
          (table-row (format "| %s | %s | %s | %s | %s |\n"
-                            file-link      
+                            file-link
                             extension
                             size
                             mod-time
@@ -50,7 +56,7 @@
 
                                         ; for batch processing
 (defun bases/process-directory (directory &optional output-file)
-  "Process all .org files in DIRECTORY and add their info to the bases table."
+  "Process all .org files in DIRECTORY and to the database table in OUTPUT-FILE."
   (interactive "DDirectory: ")
   (setq output-file (or output-file bases/output-file))
   (let ((org-files (directory-files directory t "\\.org$")))
@@ -60,3 +66,5 @@
     (message "Processed %d files from %s" (length org-files) directory)))
 
 (provide 'bases)
+
+;;; bases.el ends here
